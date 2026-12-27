@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeknoLink | Clinical IT Support — EMIS &amp; SystmOne</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<meta name="description" content="Specialist clinical IT support for NHS GP practices, PCNs and Integrated Neighbourhood Teams. EMIS Web, SystmOne, QOF &amp; IIF analytics and Information Governance.">
+<style>
+:root{
+  --navy:#0a1f44; --navy-2:#0f2d63; --blue:#005eb8; --blue-2:#1d7fe0; --sky:#e8f2fd;
+  --teal:#0e9f8e; --teal-soft:#e3f6f3; --purple:#6d4bd8; --purple-soft:#efeafd;
+  --amber:#f59e0b; --ink:#0f172a; --muted:#5b6b82; --line:#e3e8f0; --bg:#f6f8fb; --white:#fff;
+  --radius:16px; --shadow:0 10px 30px rgba(10,31,68,.08); --shadow-lg:0 24px 60px rgba(10,31,68,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.brand,.stat strong,.kpi strong,.step-num,.mock-head b{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.15;letter-spacing:-.02em}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ico-sm{width:16px;height:16px}
+
+/* Top bar */
+.topbar{background:var(--navy);color:#c9d6ea;font-size:13px;text-align:center;padding:8px 16px}
+.topbar a{color:#fff;font-weight:600;text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:22px;font-weight:800;color:var(--navy);text-decoration:none}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(0,94,184,.35)}
+.brand-mark svg{width:20px;height:20px}
+.brand .colon{color:var(--teal)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{text-decoration:none;font-weight:500;color:var(--muted);font-size:15px;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffb020;outline-offset:2px}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(14,159,142,.35)}
+.btn-primary:hover{background:#0b8a7b}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-staff{background:var(--navy);color:#fff;padding:9px 16px;font-size:14px}
+.btn-staff:hover{background:var(--navy-2)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;color:var(--navy)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% -10%,rgba(29,127,224,.55),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(14,159,142,.45),transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 55%,#0b3a7a 100%);color:#fff;padding:88px 0 110px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(to bottom,#000 40%,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#d7e6fb}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:800;margin:22px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7cc4ff,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:#c9d6ea;max-width:540px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero-systems{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14px;color:#e6eefb}
+.chip .ico{width:18px;height:18px;color:#5eead4}
+
+/* Dashboard mockup */
+.mock{position:relative}
+.mock-card{background:#fff;color:var(--ink);border-radius:20px;box-shadow:var(--shadow-lg);padding:22px;transform:perspective(1400px) rotateY(-6deg) rotateX(3deg);transition:transform .5s}
+.mock:hover .mock-card{transform:perspective(1400px) rotateY(0) rotateX(0)}
+.mock-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mock-head b{font-size:16px}
+.mock-head small{color:var(--muted);font-size:12px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#e5e7eb}.dots i:nth-child(1){background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--bg);border-radius:12px;padding:12px}
+.kpi span{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi strong{display:block;font-size:22px;margin-top:2px}
+.kpi em{font-style:normal;font-size:12px;color:var(--teal);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.bars div{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(to top,var(--blue),var(--blue-2));animation:grow 1.2s ease-out both}
+.bars div:nth-child(even){background:linear-gradient(to top,var(--teal),#34d3bf)}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+.bar-labels{display:flex;gap:10px;padding:6px 4px 0;font-size:11px;color:var(--muted)}.bar-labels span{flex:1;text-align:center}
+.float-badge{position:absolute;background:#fff;color:var(--ink);border-radius:14px;box-shadow:var(--shadow-lg);padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.float-badge .ico{color:var(--teal)}
+.fb-1{left:-28px;bottom:-26px}.fb-2{right:-14px;top:-22px}
+.fb-2 .ico{color:var(--blue)}
+
+/* Trust strip */
+.trust{background:#fff;border-bottom:1px solid var(--line)}
+.trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;padding:22px 24px}
+.trust-item{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;font-size:14px}
+.trust-item .ico{color:var(--blue);width:20px;height:20px}
+
+/* Sections */
+section{padding:96px 0}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.sec-head{max-width:640px;margin-bottom:52px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;color:var(--navy);margin-bottom:14px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* Services */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden}
+.svc::after{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--accent)}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+.svc-icon{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--accent);margin-bottom:22px}
+.svc-icon .ico{width:28px;height:28px}
+.svc h3{font-size:21px;color:var(--navy);margin-bottom:10px}
+.svc p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.svc ul{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+.svc li{display:flex;gap:10px;font-size:15px}
+.svc li .ico{width:18px;height:18px;color:var(--accent);margin-top:3px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.svc.emis{--accent:var(--blue);--soft:var(--sky)}
+.svc.s1{--accent:var(--purple);--soft:var(--purple-soft)}
+.svc.qof{--accent:var(--teal);--soft:var(--teal-soft)}
+
+/* How it works */
+.how{background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.step{background:#fff;border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);position:relative}
+.step-num{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:18px}
+.step h3{font-size:19px;color:var(--navy);margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+
+/* Stats */
+.stats{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:64px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat strong{display:block;font-size:42px;font-weight:800;background:linear-gradient(90deg,#7cc4ff,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:#c9d6ea;font-size:15px}
+
+/* Compliance */
+.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.comp{display:flex;gap:18px;padding:28px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);transition:box-shadow .25s}
+.comp:hover{box-shadow:var(--shadow)}
+.comp-icon{width:52px;height:52px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;background:var(--sky);color:var(--blue)}
+.comp:nth-child(2) .comp-icon{background:var(--teal-soft);color:var(--teal)}
+.comp:nth-child(3) .comp-icon{background:var(--purple-soft);color:var(--purple)}
+.comp-icon .ico{width:26px;height:26px}
+.comp h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+.comp p{font-size:15px;color:var(--muted)}
+.comp-note{margin-top:28px;display:flex;gap:14px;align-items:flex-start;background:var(--sky);border-radius:14px;padding:18px 22px;color:var(--navy-2);font-size:15px}
+.comp-note .ico{color:var(--blue);margin-top:2px}
+
+/* Testimonials (placeholders) */
+.quotes{background:var(--bg)}
+.quote{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px}
+.quote .ico{color:var(--teal);width:30px;height:30px}
+.quote p{font-size:16px;color:var(--ink)}
+.quote footer{margin-top:auto;font-size:14px;color:var(--muted)}
+.quote footer b{display:block;color:var(--navy)}
+.quote-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}.quote-grid .quote{flex:1 1 320px;max-width:370px}
+.placeholder{background:repeating-linear-gradient(135deg,#fff7e6,#fff7e6 10px,#fff1d6 10px,#fff1d6 20px);border:1px dashed var(--amber);border-radius:8px;padding:2px 6px;font-style:italic}
+
+/* Contact */
+.contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.c-list{display:grid;gap:18px;margin-top:28px}
+.c-item{display:flex;gap:16px;align-items:center}
+.c-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--sky);color:var(--blue)}
+.c-item small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.c-item a,.c-item span{font-weight:600;color:var(--navy);text-decoration:none}
+.c-item a:hover{color:var(--blue);text-decoration:underline}
+.form-card{background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);padding:36px;border:1px solid var(--line)}
+.form-card h3{font-size:22px;color:var(--navy);margin-bottom:6px}
+.form-card > p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:14px;font-weight:600;color:var(--navy)}
+.field input,.field select,.field textarea{font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .2s,background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);background:#fff;outline:none;box-shadow:0 0 0 4px rgba(0,94,184,.12)}
+.field textarea{min-height:120px;resize:vertical}
+.form-card .btn{width:100%;justify-content:center;padding:15px}
+.form-msg{display:none;margin-top:14px;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600}
+#form-success{background:var(--teal-soft);color:#0b6e63}
+#form-error{background:#fdecec;color:#a32020}
+.form-legal{margin-top:14px;font-size:13px;color:var(--muted);display:flex;gap:8px}
+.form-legal a{color:var(--blue)}
+
+/* Footer */
+footer.site{background:var(--navy);color:#b9c7dd;padding:64px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer.site .brand{color:#fff}
+footer.site p{font-size:15px;margin-top:16px;max-width:360px}
+footer.site h4{color:#fff;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+footer.site ul{list-style:none;display:grid;gap:10px}
+footer.site ul a{text-decoration:none;font-size:15px}
+footer.site ul a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;font-size:13px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badges span{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-weight:600;color:#dbe5f3}
+.legal-small{margin-top:18px;font-size:12px;color:#8ea0bd;max-width:900px}
+
+
+/* Featured tools */
+.tools{background:linear-gradient(180deg,#fff,var(--bg))}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:64px}
+.tool:last-child{margin-bottom:0}
+.tool.flip .tool-text{order:2}
+.tool-text .tag{margin-bottom:14px}
+.tool-text h3{font-size:28px;color:var(--navy);margin-bottom:12px}
+.tool-text p{color:var(--muted);font-size:16px;margin-bottom:18px}
+.tool-text ul{list-style:none;display:grid;gap:10px}
+.tool-text li{display:flex;gap:10px;font-size:15px}
+.tool-text li .ico{width:18px;height:18px;color:var(--accent);margin-top:3px}
+.tool-vis{background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);padding:24px;border:1px solid var(--line)}
+.tool.alerts{--accent:#d97706;--soft:#fef3c7}.tool.tpl{--accent:var(--purple);--soft:var(--purple-soft)}.tool.dash{--accent:var(--teal);--soft:var(--teal-soft)}
+.tool .tag{background:var(--soft);color:var(--accent)}
+.vis-title{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--navy);margin-bottom:16px;font-size:15px}
+.vis-title .ico{color:var(--accent)}
+.alert-row{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;margin-bottom:10px;font-size:14px;border-left:4px solid}
+.alert-row b{display:block;color:var(--ink)}
+.alert-row span{color:var(--muted)}
+.a-red{background:#fdecec;border-color:#dc2626}.a-amber{background:#fef3c7;border-color:#d97706}.a-blue{background:var(--sky);border-color:var(--blue)}
+.tpl-field{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tpl-field:last-child{border-bottom:0}
+.tpl-field label{color:var(--muted);font-weight:500}
+.tpl-input{background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--ink)}
+.tpl-input.done{border-color:var(--purple);background:var(--purple-soft)}
+.tpl-code{font-size:11px;color:var(--purple);font-weight:600}
+.dash-rows{display:grid;gap:14px}
+.dash-row{font-size:14px}
+.dash-row div{display:flex;justify-content:space-between;margin-bottom:6px}
+.dash-row b{color:var(--navy)}
+.track{height:10px;background:var(--bg);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),#34d3bf)}
+.track i.low{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.loved{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--accent);margin-left:8px}
+.loved .ico{width:15px;height:15px;fill:currentColor}
+@media (max-width:960px){.tool{grid-template-columns:1fr;gap:24px}.tool.flip .tool-text{order:0}}
+
+
+/* Command centre mock */
+.cc{background:#fff;color:var(--ink);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;transform:perspective(1400px) rotateY(-6deg) rotateX(3deg);transition:transform .5s}
+.mock:hover .cc{transform:none}
+.cc-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#0a3d91,#0b56c4);color:#fff;padding:10px 16px;font-size:12px;font-weight:600}
+@media (max-width:760px){.cc-bar>span:last-child{display:none}}
+.cc-bar .brand-mini{display:flex;align-items:center;gap:6px}.cc-bar .brand-mini i{width:14px;height:14px;border-radius:4px;background:#fff;opacity:.9}
+.cc-hero{background:linear-gradient(135deg,#0b2a6b,#0b56c4);color:#fff;margin:12px;border-radius:14px;padding:16px;display:grid;grid-template-columns:1.3fr 1fr;gap:12px;align-items:center}
+.cc-hero small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#a9c6f5;font-weight:700}
+.cc-hero h4{font-size:15px;line-height:1.3;margin-top:6px;font-weight:700}
+.cc-hero h4 b{color:#5eead4}
+.rings{display:flex;gap:8px;justify-content:flex-end}
+.ring{--p:60;--c:#5eead4;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.15) 0);display:grid;place-items:center}
+.ring span{width:44px;height:44px;border-radius:50%;background:#0d3f9e;display:grid;place-items:center;font-size:12px;font-weight:800}
+.ring-l{font-size:8px;text-align:center;color:#cfe0fb;margin-top:4px;font-weight:600;letter-spacing:.04em}
+.cc-list{padding:4px 14px 14px}
+.cc-list h5{font-size:12px;color:var(--navy);margin:4px 0 8px;font-family:inherit}
+.cc-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:12px}
+.cc-n{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:11px;flex-shrink:0}
+.n-r{background:#dc2626}.n-o{background:#f59e0b}.n-b{background:var(--blue)}
+.cc-item p{flex:1;line-height:1.3}.cc-item p b{display:block;color:var(--ink);font-weight:600}
+.cc-chip{font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;background:#fde8e8;color:#b91c1c}
+.cc-chip.amb{background:#fef3c7;color:#b45309}
+.cc-open{font-size:10px;font-weight:700;color:var(--blue);border:1px solid #cfe0fb;border-radius:6px;padding:3px 8px}
+/* team cards */
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.team{border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:12px;padding:12px;font-size:12px}
+.team b{display:flex;justify-content:space-between;color:var(--navy);font-size:14px;margin-bottom:4px}
+.team b em{font-style:normal;font-size:11px;color:var(--blue)}
+.team .d{display:flex;gap:4px;margin:8px 0}
+.team .d i{width:9px;height:9px;border-radius:50%;background:#d1d5db}
+.team .d i.r{background:#dc2626}.team .d i.a{background:#f59e0b}.team .d i.g{background:#10b981}
+.team .st{color:var(--muted)}.team .st strong{color:#b91c1c}
+@media (max-width:760px){.cc-hero{grid-template-columns:1fr}.rings{justify-content:flex-start}.teams{grid-template-columns:1fr}}
+
+
+/* Testimonials v2 */
+.quotes{background:radial-gradient(900px 400px at 10% 0%,rgba(14,159,142,.10),transparent 60%),radial-gradient(900px 400px at 90% 100%,rgba(0,94,184,.10),transparent 60%),var(--bg)}
+.q-feature{position:relative;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;background:linear-gradient(135deg,var(--navy),#0b4aa8);color:#fff;border-radius:24px;padding:44px 48px;box-shadow:var(--shadow-lg);overflow:hidden;margin-bottom:28px}
+.q-feature::after{content:"\201C";position:absolute;right:28px;top:-40px;font-size:260px;line-height:1;font-family:Georgia,serif;color:rgba(255,255,255,.07)}
+.q-feature .avatar{width:88px;height:88px;font-size:30px;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.q-feature blockquote p{font-family:inherit;font-size:clamp(20px,2.3vw,27px);font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.q-feature blockquote p mark{background:none;color:#5eead4}
+.q-feature figcaption{margin-top:16px;color:#c9d6ea;font-size:15px}
+.q-feature figcaption b{color:#fff;font-size:17px;display:block}
+.q-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.q-card{position:relative;background:#fff;border-radius:20px;padding:30px 30px 26px;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px;transition:transform .25s,box-shadow .25s}
+.q-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.q-card::before{content:"";position:absolute;left:30px;right:30px;top:0;height:4px;border-radius:0 0 6px 6px;background:var(--qc)}
+.q-card p{font-size:17px;line-height:1.55;color:var(--ink)}
+.q-card p mark{background:linear-gradient(transparent 60%,var(--qs) 60%);color:inherit;padding:0 2px}
+.q-mark{font-family:Georgia,serif;font-size:56px;line-height:.6;color:var(--qc);height:22px}
+.q-who{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:16px;border-top:1px dashed var(--line)}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-family:inherit;font-size:17px;background:linear-gradient(135deg,var(--a1),var(--a2));flex-shrink:0}
+.q-who b{display:block;color:var(--navy);font-size:16px}
+.q-who span{color:var(--muted);font-size:14px;line-height:1.35;display:block}
+.q-who .q-org{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;font-weight:700;color:var(--qc);background:var(--qs);padding:3px 10px;border-radius:999px}
+.q-org .ico{width:13px;height:13px}
+.q1{--qc:var(--blue);--qs:var(--sky);--a1:#005eb8;--a2:#1d7fe0}
+.q2{--qc:var(--purple);--qs:var(--purple-soft);--a1:#6d4bd8;--a2:#a78bfa}
+.q3{--qc:#d97706;--qs:#fef3c7;--a1:#d97706;--a2:#fbbf24}
+.q4{--qc:var(--teal);--qs:var(--teal-soft);--a1:#0e9f8e;--a2:#34d3bf}
+.q-feature .avatar{--a1:#0e9f8e;--a2:#5eead4}
+.q-foot{text-align:center;margin-top:36px;color:var(--muted);font-size:15px}
+.q-foot b{color:var(--navy)}
+@media (max-width:860px){.q-grid{grid-template-columns:1fr}.q-feature{grid-template-columns:1fr;padding:32px 26px;text-align:left}.q-feature .avatar{width:64px;height:64px;font-size:22px}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.bars div{animation:none}.mock-card{transform:none}}
+
+/* Responsive */
+@media (max-width:960px){
+  .hero .wrap,.contact .wrap{grid-template-columns:1fr}
+  .mock{max-width:520px;margin:20px auto 0}
+  .grid-3,.steps,.comp-grid{grid-template-columns:1fr}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid > div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .menu-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .nav-links li a{display:block;padding:12px 4px}
+  .nav-links .btn-staff{justify-content:center;margin-top:8px}
+  .wrap{padding:0 16px}
+  section{padding:72px 0}
+  .hero{padding:64px 0 90px}
+  .row{grid-template-columns:1fr}
+  .form-card{padding:24px}
+  .fb-1{left:8px}.fb-2{right:8px}
+  .kpi strong{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite (Lucide-style) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m7 11 3-3 3 3 4-4"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11v6M9 14h6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v3M7 17l3.5-4.5M17 17l-3.5-4.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5H3v8h4c0 4-2 6-4 6zM14 21c3 0 7-1 7-8V5h-7v8h4c0 4-2 6-4 6z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14 16 10"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+</svg>
+
+<div class="topbar">
+  For clinical IT support email <a href="mailto:contact@teknolink.co.uk">contact@teknolink.co.uk</a> &nbsp;·&nbsp; NHS Information Governance compliant
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="TeknoLink home">
+      <span class="brand-mark"><svg class="ico"><use href="#i-link"/></svg></span>
+      <span>tekno<span class="colon">:</span>link</span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#compliance">Compliance</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="/portal/" class="btn btn-staff"><svg class="ico ico-sm"><use href="#i-lock"/></svg> Staff sign in</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <span class="pill"><span class="dot"></span> NHS Primary Care Specialists</span>
+      <h1 id="hero-title">Clinical IT Support for <em>EMIS &amp; SystmOne</em></h1>
+      <p class="lead">Specialist technical support for GP practices, PCNs and Integrated Neighbourhood Teams. Trusted, secure, and built around NHS clinical workflow.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get Support <svg class="ico ico-sm"><use href="#i-arrow"/></svg></a>
+        <a href="#services" class="btn btn-ghost">Explore services</a>
+      </div>
+      <div class="hero-systems">
+        <span class="chip"><svg class="ico"><use href="#i-monitor"/></svg> EMIS Web</span>
+        <span class="chip"><svg class="ico"><use href="#i-clip"/></svg> SystmOne</span>
+        <span class="chip"><svg class="ico"><use href="#i-chart"/></svg> QOF &amp; IIF</span>
+        <span class="chip"><svg class="ico"><use href="#i-network"/></svg> PCN &amp; INT</span>
+      </div>
+    </div>
+
+    <!-- Illustrative "Practice Command Centre" (example figures, not real practice data) -->
+    <div class="mock" aria-hidden="true">
+      <div class="cc">
+        <div class="cc-bar"><span class="brand-mini"><i></i>tekno:link · Example Practice › Home</span><span>Print · Logout</span></div>
+        <div class="cc-hero">
+          <div><small>Practice command centre · example data</small><h4><b>12,400 patients</b> still need something this year. Reviews are <b>64% done</b> — ahead of pace.</h4></div>
+          <div>
+            <div class="rings">
+              <div><div class="ring" style="--p:64"><span>64%</span></div><div class="ring-l">REVIEWS</div></div>
+              <div><div class="ring" style="--p:52;--c:#fbbf24"><span>52%</span></div><div class="ring-l">ALL DONE</div></div>
+              <div><div class="ring" style="--p:95;--c:#7cc4ff"><span>95%</span></div><div class="ring-l">ATTENDED</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="cc-list">
+          <h5>Worth doing this week · ranked by clinical priority</h5>
+          <div class="cc-item"><span class="cc-n n-r">1</span><p><b>48 patients with raised ACR not on the CKD register</b><span class="cc-chip">Register gap</span></p><span class="cc-open">Open →</span></div>
+          <div class="cc-item"><span class="cc-n n-r">2</span><p><b>22 on a DOAC needing a dose check</b><span class="cc-chip">Safety</span></p><span class="cc-open">Open →</span></div>
+          <div class="cc-item"><span class="cc-n n-o">3</span><p><b>310 diabetics with HbA1c 75 or above</b><span class="cc-chip amb">Priority recall</span></p><span class="cc-open">Open →</span></div>
+          <div class="cc-item"><span class="cc-n n-b">4</span><p><b>1,600 patients on 5+ lists — one appointment clears them all</b><span class="cc-chip amb">Bundle</span></p><span class="cc-open">Open →</span></div>
+        </div>
+      </div>
+      <div class="float-badge fb-1"><svg class="ico"><use href="#i-check"/></svg> Built on your EMIS Web data</div>
+      <div class="float-badge fb-2"><svg class="ico"><use href="#i-shield"/></svg> Secure staff login</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="wrap">
+    <span class="trust-item"><svg class="ico"><use href="#i-shield"/></svg> NHS DSP Toolkit Aligned</span>
+    <span class="trust-item"><svg class="ico"><use href="#i-lock"/></svg> UK GDPR Compliant</span>
+    <span class="trust-item"><svg class="ico"><use href="#i-cpu"/></svg> Cyber Essentials Aware</span>
+    <span class="trust-item"><svg class="ico"><use href="#i-home"/></svg> GP Practice Focused</span>
+    <span class="trust-item"><svg class="ico"><use href="#i-chart"/></svg> QOF &amp; IIF Analytics</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2 id="svc-title">Clinical IT Support Services</h2>
+      <p>End-to-end support for NHS GP practices — from day-to-day helpdesk to clinical system configuration, QOF reporting and IG compliance.</p>
+    </div>
+    <div class="grid-3">
+      <article class="svc emis reveal">
+        <div class="svc-icon"><svg class="ico"><use href="#i-monitor"/></svg></div>
+        <h3>EMIS Web Support</h3>
+        <p>Expert configuration, training and troubleshooting for EMIS Web GP practices.</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Clinical templates &amp; QOF protocol mapping</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>SNOMED CT coding &amp; searches</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Docman, AccuRx &amp; third-party integrations</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Appointment book &amp; access configuration</li>
+        </ul>
+        <span class="tag">EMIS Web</span>
+      </article>
+      <article class="svc s1 reveal">
+        <div class="svc-icon"><svg class="ico"><use href="#i-clip"/></svg></div>
+        <h3>SystmOne Support</h3>
+        <p>Full TPP SystmOne support across GP, community and urgent care settings.</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Unit configuration &amp; protocol builds</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>QOF, PCN DES &amp; IIF reporting set-up</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>e-RS referral management</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Cross-organisation record sharing</li>
+        </ul>
+        <span class="tag">SystmOne</span>
+      </article>
+      <article class="svc qof reveal">
+        <div class="svc-icon"><svg class="ico"><use href="#i-chart"/></svg></div>
+        <h3>QOF &amp; Analytics</h3>
+        <p>Performance dashboards, searches and reporting for QOF, IIF and PCN indicators.</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Real-time QOF performance dashboards</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Practice, PCN and ICB level reporting</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Population health searches</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Information Governance &amp; DSP Toolkit support</li>
+        </ul>
+        <span class="tag">Analytics</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED TOOLS -->
+<section class="tools" id="tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Practice favourites</span>
+      <h2 id="tools-title">The tools practices love most</h2>
+      <p>Built inside EMIS Web and SystmOne, so your clinicians and admin teams see what's needed, record it once and track progress in one place.</p>
+    </div>
+
+    <div class="tool alerts reveal">
+      <div class="tool-text">
+        <span class="tag">Clinical alerts</span>
+        <h3>Patient record alerts</h3>
+        <p>Smart alerts on the patient's notes show staff exactly what's outstanding the moment the record is opened — no more running around for patient lists.</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Flags overdue reviews, recalls and missing data</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Linked to QOF, IIF and local enhanced services</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Clinicians and reception see the same prompts</li>
+        </ul>
+      </div>
+      <div class="tool-vis" aria-hidden="true">
+        <div class="vis-title"><svg class="ico"><use href="#i-bell"/></svg>Alerts on opening the record · example</div>
+        <div class="alert-row a-red"><div><b>Asthma review overdue</b><span>Last review 14 months ago</span></div></div>
+        <div class="alert-row a-amber"><div><b>Blood pressure not recorded</b><span>Needed for hypertension indicator</span></div></div>
+        <div class="alert-row a-blue"><div><b>Eligible for flu vaccination</b><span>Offer at this appointment</span></div></div>
+      </div>
+    </div>
+
+    <div class="tool tpl flip reveal">
+      <div class="tool-text">
+        <span class="tag">Data templates</span>
+        <h3>Templates that record it right first time</h3>
+        <p>Clear, simple templates so staff capture the right data with the right codes in one go — saving time and protecting achievement.</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Built to your practice and PCN requirements</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Correct SNOMED CT codes behind every field</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Fewer clicks for clinicians and admin staff</li>
+        </ul>
+      </div>
+      <div class="tool-vis" aria-hidden="true">
+        <div class="vis-title"><svg class="ico"><use href="#i-form"/></svg>Long-term condition review · example</div>
+        <div class="tpl-field"><label>Blood pressure</label><div class="tpl-input done">128 / 82 <span class="tpl-code">✓ coded</span></div></div>
+        <div class="tpl-field"><label>Smoking status</label><div class="tpl-input done">Never smoked <span class="tpl-code">✓ coded</span></div></div>
+        <div class="tpl-field"><label>HbA1c</label><div class="tpl-input done">48 mmol/mol <span class="tpl-code">✓ coded</span></div></div>
+        <div class="tpl-field"><label>Care plan agreed</label><div class="tpl-input">Select…</div></div>
+      </div>
+    </div>
+
+    <div class="tool dash reveal">
+      <div class="tool-text">
+        <span class="tag">Performance dashboards</span>
+        <h3>Your practice command centre</h3>
+        <p>One secure place that tells the team what matters this week — ranked by clinical priority, refreshed from your clinical system, with every list one click away.</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>"Worth doing this week" — top priorities ranked for you</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Dashboards by team: Respiratory, Endocrine, Cardiovascular &amp; Renal, Medicines, QOF registers, Operations</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Safety searches, CQC inspection searches and register-gap case-finding</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Bundles patients due on several lists into one appointment</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Pace tracking — how many a week to finish by 31 March</li>
+        </ul>
+      </div>
+      <div class="tool-vis" aria-hidden="true">
+        <div class="vis-title"><svg class="ico"><use href="#i-gauge"/></svg>Dashboards grouped by team · example</div>
+        <div class="teams">
+          <div class="team" style="--tc:#0ea5e9"><b>Respiratory <em>Open →</em></b><span class="st">Asthma, COPD &amp; overlap</span><div class="d"><i class="r"></i><i class="a"></i><i class="g"></i><i class="g"></i><i></i></div><span class="st"><strong>1 needs action</strong> · 640 due a review</span></div>
+          <div class="team" style="--tc:#7c3aed"><b>Endocrine <em>Open →</em></b><span class="st">Diabetes, thyroid, NDH</span><div class="d"><i class="r"></i><i class="g"></i><i class="a"></i><i class="g"></i><i class="g"></i></div><span class="st"><strong>1 needs action</strong> · 820 due a review</span></div>
+          <div class="team" style="--tc:#dc2626"><b>Cardio &amp; Renal <em>Open →</em></b><span class="st">BP, CKD, heart failure</span><div class="d"><i class="a"></i><i class="g"></i><i class="r"></i><i class="g"></i><i class="a"></i></div><span class="st"><strong>1 needs action</strong> · 190 due a review</span></div>
+          <div class="team" style="--tc:#0e9f8e"><b>Medicines <em>Open →</em></b><span class="st">Safety reviews, high-risk drugs</span><div class="d"><i class="g"></i><i class="g"></i><i class="a"></i><i class="g"></i><i class="g"></i></div><span class="st">On track · 5 dashboards</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 id="how-title">Support that fits around clinics</h2>
+      <p>Simple, secure and designed so your practice team can keep focusing on patients.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">1</div><h3>Tell us what you need</h3><p>Email us or use the enquiry form — EMIS, SystmOne, QOF, IG or training.</p></div>
+      <div class="step reveal"><div class="step-num">2</div><h3>We assess &amp; plan</h3><p>We review your set-up and agree a clear plan, working within NHS IG requirements.</p></div>
+      <div class="step reveal"><div class="step-num">3</div><h3>We fix, build &amp; train</h3><p>Configuration, templates, searches or dashboards delivered — plus training for your team.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat reveal"><strong>50+</strong><span>Practices supported</span></div>
+    <div class="stat reveal"><strong>95%</strong><span>Tickets resolved same day</span></div>
+    <div class="stat reveal"><strong>10+ yrs</strong><span>Primary care experience</span></div>
+    <div class="stat reveal"><strong>1 day</strong><span>Response time</span></div>
+  </div>
+</div>
+
+<!-- COMPLIANCE -->
+<section id="compliance" aria-labelledby="comp-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Security &amp; Governance</span>
+      <h2 id="comp-title">NHS Information Governance Standards</h2>
+      <p>All services aligned with NHS IG requirements, UK GDPR and cyber security best practice. Your data and your patients' data are handled with care.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp reveal">
+        <div class="comp-icon"><svg class="ico"><use href="#i-shield"/></svg></div>
+        <div><h3>DSP Toolkit Aligned</h3><p>Support aligned with NHS Data Security &amp; Protection Toolkit — mandatory for all NHS data handlers.</p></div>
+      </div>
+      <div class="comp reveal">
+        <div class="comp-icon"><svg class="ico"><use href="#i-lock"/></svg></div>
+        <div><h3>UK GDPR &amp; DPA 2018</h3><p>All data handling complies with UK GDPR and the Data Protection Act 2018. Data Processing Agreements available.</p></div>
+      </div>
+      <div class="comp reveal">
+        <div class="comp-icon"><svg class="ico"><use href="#i-cpu"/></svg></div>
+        <div><h3>Cyber Essentials Aware</h3><p>Operations aligned to NCSC Cyber Essentials — access control, patching, firewalls and malware protection.</p></div>
+      </div>
+    </div>
+    <div class="comp-note reveal">
+      <svg class="ico"><use href="#i-file"/></svg>
+      <div>Need a Data Processing Agreement for your practice? <a href="#contact"><b>Request one here</b></a> and we'll send it within one business day.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS — wording approved by each person before publishing -->
+<section class="quotes" aria-labelledby="q-title">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">What practices say</span>
+      <h2 id="q-title">Trusted by practice teams across Wolverhampton</h2>
+      <p>Practice and PCN managers on what changed once their alerts, templates and dashboards were in place.</p>
+    </div>
+    <figure class="q-feature reveal">
+      <div class="avatar" aria-hidden="true">HR</div>
+      <div>
+        <blockquote><p>&ldquo;Marvellous for our PCN. <mark>One place to see what each practice needs</mark>, which has saved our teams a lot of time.&rdquo;</p></blockquote>
+        <figcaption><b>Helen Ryan</b>PCN Manager, Wolverhampton South East PCN</figcaption>
+      </div>
+    </figure>
+    <div class="q-grid">
+      <figure class="q-card q1 reveal">
+        <div class="q-mark" aria-hidden="true">&ldquo;</div>
+        <blockquote><p>Brilliant support. We no longer spend time <mark>running around chasing patient lists</mark> — everything we need is in one place.</p></blockquote>
+        <figcaption class="q-who"><div class="avatar" aria-hidden="true">AR</div><div><b>Amanda Rooney</b><span>Practice Manager</span><span class="q-org"><svg class="ico"><use href="#i-home"/></svg>Pennfields Medical Centre</span></div></figcaption>
+      </figure>
+      <figure class="q-card q2 reveal">
+        <div class="q-mark" aria-hidden="true">&ldquo;</div>
+        <blockquote><p>Brilliant service. It has <mark>really reduced our workload</mark> — no more chasing lists, we can see exactly what's required.</p></blockquote>
+        <figcaption class="q-who"><div class="avatar" aria-hidden="true">RS</div><div><b>Rachel Saunders</b><span>Practice Manager</span><span class="q-org"><svg class="ico"><use href="#i-home"/></svg>Parkfields Medical Centre</span></div></figcaption>
+      </figure>
+      <figure class="q-card q3 reveal">
+        <div class="q-mark" aria-hidden="true">&ldquo;</div>
+        <blockquote><p>Marvellous. Having <mark>everything in one place</mark> means we know what needs doing without running around for patient lists.</p></blockquote>
+        <figcaption class="q-who"><div class="avatar" aria-hidden="true">SH</div><div><b>Sherri Higgott</b><span>Practice Manager</span><span class="q-org"><svg class="ico"><use href="#i-home"/></svg>Church Street Surgery</span></div></figcaption>
+      </figure>
+      <figure class="q-card q4 reveal">
+        <div class="q-mark" aria-hidden="true">&ldquo;</div>
+        <blockquote><p>Brilliant from start to finish. It's <mark>cut down our work on patient lists</mark> and shows us clearly what's required.</p></blockquote>
+        <figcaption class="q-who"><div class="avatar" aria-hidden="true">AS</div><div><b>Anita Small</b><span>Practice Manager</span><span class="q-org"><svg class="ico"><use href="#i-home"/></svg>Bilston Urban Village Medical Centre</span></div></figcaption>
+      </figure>
+    </div>
+    <p class="q-foot reveal">Supporting <b>50+ practices</b> across the region · <a href="#contact" style="color:var(--blue);font-weight:600">Talk to us about yours →</a></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Get in touch</span>
+      <div class="sec-head" style="margin-bottom:0">
+        <h2 id="contact-title">Contact TeknoLink</h2>
+        <p>For clinical IT support, EMIS or SystmOne queries, QOF reporting or training — get in touch and we'll respond within one business day.</p>
+      </div>
+      <div class="c-list">
+        <div class="c-item"><div class="c-icon"><svg class="ico"><use href="#i-mail"/></svg></div><div><small>Email</small><a href="mailto:contact@teknolink.co.uk">contact@teknolink.co.uk</a></div></div>
+        <!-- Optional: add your phone number
+        <div class="c-item"><div class="c-icon"><svg class="ico"><use href="#i-phone"/></svg></div><div><small>Phone</small><a href="tel:+44XXXXXXXXXX">0XXXX XXXXXX</a></div></div>
+        -->
+        <div class="c-item"><div class="c-icon"><svg class="ico"><use href="#i-home"/></svg></div><div><small>Specialisms</small><span>EMIS Web · SystmOne · QOF · PCN &amp; INT</span></div></div>
+        <div class="c-item"><div class="c-icon"><svg class="ico"><use href="#i-clock"/></svg></div><div><small>Response time</small><span>Within one business day</span></div></div>
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <h3>Send an enquiry</h3>
+      <p>Please don't include patient-identifiable information in this form.</p>
+      <form id="contact-form" novalidate>
+        <div class="row">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" placeholder="Dr. Jane Smith" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="jane.smith@nhs.net" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="f-org">Organisation</label><input id="f-org" name="organisation" type="text" placeholder="Practice or PCN name" autocomplete="organization"></div>
+        <div class="field"><label for="f-type">Enquiry type</label>
+          <select id="f-type" name="enquiry_type">
+            <option>EMIS Web Support</option><option>SystmOne Support</option><option>QOF / Analytics</option><option>Information Governance</option><option>Training</option><option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Briefly describe your enquiry..." required></textarea></div>
+        <button type="submit" id="form-btn" class="btn btn-primary">Send Enquiry <svg class="ico ico-sm"><use href="#i-arrow"/></svg></button>
+        <div id="form-success" class="form-msg" role="status">Thank you — your enquiry has been sent. We'll be in touch within one business day.</div>
+        <div id="form-error" class="form-msg" role="alert">Sorry, something went wrong. Please email <a href="mailto:contact@teknolink.co.uk">contact@teknolink.co.uk</a>.</div>
+        <p class="form-legal"><svg class="ico ico-sm"><use href="#i-lock"/></svg><span>Your data is handled under UK GDPR. We never share your details with third parties. See our <a href="/privacy.html">Privacy Policy</a>.</span></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="brand"><span class="brand-mark"><svg class="ico"><use href="#i-link"/></svg></span><span>tekno<span class="colon">:</span>link</span></a>
+        <p>Specialist clinical IT support for NHS GP practices, PCNs and Integrated Neighbourhood Teams. EMIS Web and SystmOne experts.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><li><a href="#services">EMIS Web Support</a></li><li><a href="#services">SystmOne Support</a></li><li><a href="#services">QOF &amp; Analytics</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/cookie.html">Cookie Policy</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#contact">Contact</a></li><li><a href="/portal/">Staff sign in</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 TeknoLink. Clinical IT Support Services. <a href="mailto:contact@teknolink.co.uk">contact@teknolink.co.uk</a></span>
+      <div class="badges"><span>UK GDPR</span><span>DSP Toolkit</span><span>NHS Aligned</span><span>Cyber Essentials Aware</span></div>
+    </div>
+    <p class="legal-small">TeknoLink operates in accordance with NHS Information Governance standards. All clinical data is subject to UK GDPR, NHS DSP Toolkit requirements and the Data Protection Act 2018. Unauthorised access to any staff portal or clinical system is a criminal offence under the Computer Misuse Act 1990.</p>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+const toggle=document.querySelector('.menu-toggle'), links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o)});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
+
+// Scroll reveal
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+// Contact form (same FormSubmit endpoint as the current site)
+const form=document.getElementById('contact-form'), btn=document.getElementById('form-btn'),
+      ok=document.getElementById('form-success'), err=document.getElementById('form-error');
+form.addEventListener('submit',async e=>{
+  e.preventDefault(); ok.style.display=err.style.display='none';
+  if(!form.checkValidity()){form.reportValidity();return}
+  const label=btn.innerHTML; btn.disabled=true; btn.textContent='Sending…';
+  try{
+    const data=Object.fromEntries(new FormData(form));
+    data._subject='New TeknoLink enquiry: '+data.enquiry_type;
+    const r=await fetch('https://formsubmit.co/ajax/contact@teknolink.co.uk',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    if(!r.ok) throw new Error(r.status);
+    ok.style.display='block'; form.reset();
+  }catch(_){err.style.display='block'}
+  finally{btn.disabled=false; btn.innerHTML=label}
+});
+</script>
+</body>
+</html>
